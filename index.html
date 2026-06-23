@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGP - Reclaiming the Internet</title>
+    <!-- Tailwind CSS for modern structure & responsiveness -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #8b5cf6; 
+            --accent: #ec4899; 
+            --bg: #020617; 
+            --surface: #0b0f19;
+            --glass: rgba(15, 23, 42, 0.6);
+            --text: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 40%);
+            color: var(--text);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Metallic / Neon Glowing Shiny Text Effect */
+        .shiny-logo {
+            background: linear-gradient(
+                to right,
+                #8b5cf6,
+                #d946ef,
+                #ec4899,
+                #8b5cf6
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(217, 70, 239, 0.4));
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Glassmorphism details */
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+        }
+
+        /* Custom scrollbar for landing page */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Smartphone Bezel Styling */
+        .phone-bezel {
+            border: 10px solid #1e293b;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.7),
+                0 0 30px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Custom pulsing indicator */
+        .glow-pulse {
+            animation: glowPulse 2s infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            0% {
+                box-shadow: 0 0 10px rgba(236, 72, 153, 0.4);
+            }
+            100% {
+                box-shadow: 0 0 25px rgba(236, 72, 153, 0.8);
+            }
+        }
+
+        /* Hashtag select button styling */
+        .hashtag-pill {
+            background: #131929;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-dim);
+            transition: all 0.2s ease;
+        }
+        .hashtag-pill.selected {
+            background: linear-gradient(135deg, #7c3aed, #a21caf);
+            color: #fff;
+            box-shadow: 0 0 12px rgba(124, 58, 237, 0.6);
+            border-color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="w-full max-w-7xl mx-auto px-6 py-5 flex items-center justify-between z-50">
+        <div class="text-2xl font-black tracking-wider text-purple-500 cursor-pointer">SGP</div>
+        <a href="https://rrifty123.github.io/sgp-social/" target="_blank" class="px-6 py-2 rounded-full border border-purple-500/30 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 font-bold transition text-sm">
+            Launch SGP
+        </a>
+    </header>
+
+    <!-- MAIN VIEWPORT CONTAINER -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-6 py-12 flex flex-col gap-24">
+
+        <!-- HERO INTRO: SHINY LOGO & CSS PHONE WITH LIVE-MOCKUP SCREENSHOT -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Side: Header and CTA -->
+            <div class="lg:col-span-6 flex flex-col justify-center text-center lg:text-left">
+                <h1 class="text-6xl md:text-8xl font-extrabold tracking-tight mb-4 select-none">
+                    <span class="shiny-logo">SGP</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-400 font-semibold mb-8 max-w-xl mx-auto lg:mx-0">
+                    A beautifully unbanned social platform designed to put privacy, freedom, and fun back into the hands of internet citizens.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#about-sgp" class="px-8 py-4 rounded-xl font-bold bg-slate-800 hover:bg-slate-700 transition text-center border border-slate-700">
+                        Learn More ➔
+                    </a>
+                    <a href="#signup-matrix" class="px-8 py-4 rounded-xl font-bold bg-gradient-to-r from-purple-600 to-pink-500 hover:opacity-95 transition text-center glow-pulse shadow-lg">
+                        Create Account
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side: Phone with screenshot of the app -->
+            <div class="lg:col-span-6 flex justify-center items-center">
+                <!-- Phone Frame -->
+                <div class="relative w-[340px] h-[640px] phone-bezel rounded-[44px] bg-[#060913] overflow-hidden flex flex-col justify-between p-1">
+                    
+                    <!-- Dynamic Phone Screen Simulation of SGP Home Feed -->
+                    <div class="w-full h-full rounded-[38px] bg-[#060913] p-4 flex flex-col justify-between overflow-y-auto relative text-xs">
+                        
+                        <!-- Simulated Top Nav -->
+                        <div class="flex items-center justify-between mb-4 border-b border-white/5 pb-2">
+                            <span class="text-base font-black text-pink-500">SGP</span>
+                            <div class="bg-[#131929] px-2 py-0.5 rounded-full flex gap-1 text-[10px]">
+                                <span class="text-slate-400">Following</span>
+                                <span class="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold px-1.5 rounded-full">For You</span>
+                                <span class="text-slate-400">Recents</span>
+                            </div>
+                            <div class="w-2 h-2 rounded-full bg-green-500"></div>
+                        </div>
+
+                        <!-- Simulated Feed Card: Official SGP Welcome -->
+                        <div class="bg-[#0f1422] rounded-2xl p-4 border border-white/5 mb-3">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center font-bold text-[10px] text-white">SGP</div>
+                                    <span class="font-extrabold text-white">@sgp_official</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500">⚠️ Report</span>
+                            </div>
+                            <p class="text-[11px] leading-relaxed text-slate-200 mb-3">
+                                Hashtags update: You can now add hashtags to your posts and also go to your account settings to customise your hashtags.
+                            </p>
+                            <div class="flex gap-1.5 mb-3 flex-wrap">
+                                <span class="text-[10px] font-bold text-cyan-400">#funny</span>
+                                <span class="text-[10px] font-bold text-cyan-400">#cooking</span>
+                                <span class="text-[10px] font-bold text-cyan-400">#memes</span>
+                            </div>
+                            <div class="flex justify-between items-center text-[10px] text-slate-400 border-b border-white/5 pb-2 mb-2">
+                                <div class="flex gap-3">
+                                    <span>❤️ 1</span>
+                                    <span>💔 1</span>
+                                </div>
+                                <span class="text-indigo-400 font-bold">🔗 Share</span>
+                            </div>
+                            <div class="flex gap-2 items-center bg-[#141b2d] px-2.5 py-1.5 rounded-lg">
+                                <span class="text-slate-500">Add reply...</span>
+                                <button class="ml-auto bg-gradient-to-r from-purple-500 to-pink-500 text-white font-bold px-3 py-0.5 rounded text-[10px]">Send</button>
+                            </div>
+                        </div>
+
+                        <!-- Simulated Feed Card: Welcome message -->
+                        <div class="bg-[#0f1422] rounded-2xl p-4 border border-white/5 opacity-80 mb-12">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-violet-600 flex items-center justify-center font-bold text-[10px]">J</div>
+                                    <span class="font-bold text-white">@Johnathen ✓</span>
+                                </div>
+                                <span class="text-[10px] text-slate-500">⚠️ Report</span>
+                            </div>
+                            <p class="text-[11px] text-slate-300">Welcome to SGP, enjoy the ride! Let's get connecting.</p>
+                        </div>
+
+                        <!-- Simulated Footer Bar -->
+                        <div class="absolute bottom-0 left-0 right-0 h-14 bg-[#0b0f19] border-t border-white/5 flex justify-around items-center px-4 rounded-b-[38px]">
+                            <span class="text-lg opacity-40">🏠</span>
+                            <span class="text-lg opacity-40">🎬</span>
+                            <div class="relative -top-3 w-11 h-11 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center text-white text-lg font-bold shadow-md shadow-pink-500/40">+</div>
+                            <span class="text-lg opacity-40">📅</span>
+                            <span class="text-lg opacity-40">🛒</span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- DESCRIPTION SECTION -->
+        <section id="about-sgp" class="scroll-mt-12">
+            <div class="glass-panel rounded-3xl p-8 md:p-12 text-center max-w-4xl mx-auto border border-purple-500/20 shadow-[0_0_50px_-12px_rgba(139,92,246,0.2)]">
+                <div class="w-12 h-12 bg-purple-500/10 rounded-full flex items-center justify-center mx-auto mb-6 text-purple-400 text-2xl font-bold">★</div>
+                <h2 class="text-3xl font-extrabold mb-6 tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Our Core Mission</h2>
+                <p class="text-lg md:text-xl text-slate-300 leading-relaxed font-medium">
+                    Welcome to SGP. A Social Media App that aims to bring the fun back to the internet. We aim to make people free again and also provide a safe space for people to go to and connect as well as providing a space for people to access Social Media in areas where big Social Medias are banned. Be friendly and enjoy :D
+                </p>
+            </div>
+        </section>
+
+        <!-- CTAS & ACCOUNT SIGNUP MATRIX -->
+        <section id="signup-matrix" class="scroll-mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto w-full">
+            
+            <!-- Box 1: Launch Web SGP -->
+            <div class="glass-panel rounded-2xl p-8 flex flex-col justify-between border border-purple-500/10 hover:border-purple-500/30 transition shadow-lg">
+                <div>
+                    <div class="w-10 h-10 bg-purple-500/10 rounded-xl flex items-center justify-center text-purple-400 font-black text-lg mb-6">🚀</div>
+                    <h3 class="text-2xl font-extrabold mb-3">Launch SGP Social</h3>
+                    <p class="text-slate-400 leading-relaxed mb-6">
+                        Jump directly straight into the main social dashboard interface. View the interactive timeline feeds, active event quests, shop systems, and messaging portals.
+                    </p>
+                </div>
+                <a href="https://rrifty123.github.io/sgp-social/" target="_blank" class="w-full py-4 text-center rounded-xl bg-purple-600 hover:bg-purple-700 font-bold transition text-white shadow-lg">
+                    Go to SGP ➔
+                </a>
+            </div>
+
+            <!-- Box 2: Create Account Widget (Direct Connection To Firestore) -->
+            <div id="registration-form" class="glass-panel rounded-2xl p-8 border border-pink-500/10 hover:border-pink-500/30 transition shadow-lg">
+                <div class="w-10 h-10 bg-pink-500/10 rounded-xl flex items-center justify-center text-pink-400 font-black text-lg mb-6">📝</div>
+                <h3 class="text-2xl font-extrabold mb-3">Create an SGP Account</h3>
+                <p class="text-slate-400 leading-relaxed mb-6">
+                    Sign up with your custom username. This form directly updates your official SGP server databases.
+                </p>
+
+                <!-- Input Fields -->
+                <div class="flex flex-col gap-4">
+                    <input type="text" id="reg-user" class="w-full bg-[#050913] border border-slate-700/60 focus:border-purple-500 rounded-xl p-4 text-white placeholder-slate-500 outline-none text-sm transition" placeholder="Username (e.g. john_doe)">
+                    <input type="text" id="reg-name" class="w-full bg-[#050913] border border-slate-700/60 focus:border-purple-500 rounded-xl p-4 text-white placeholder-slate-500 outline-none text-sm transition" placeholder="Your Display Name">
+                    <input type="password" id="reg-pass" class="w-full bg-[#050913] border border-slate-700/60 focus:border-purple-500 rounded-xl p-4 text-white placeholder-slate-500 outline-none text-sm transition" placeholder="Secure Password">
+                </div>
+
+                <!-- Hashtag Selector Matrix -->
+                <div class="my-6">
+                    <p class="text-sm font-semibold text-slate-300 mb-3">Choose your Interests Matrix:</p>
+                    <div id="signup-hashtag-pills" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <button onclick="window.submitLandingRegistration()" class="w-full py-4 text-center rounded-xl bg-gradient-to-r from-purple-600 to-pink-500 hover:opacity-95 font-bold transition text-white shadow-lg">
+                    Start Exploring
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full max-w-7xl mx-auto px-6 py-8 border-t border-slate-800 text-center text-sm text-slate-500 z-50">
+        <p>&copy; 2026 SGP Social Platform. Built for privacy, fun, and global accessibility.</p>
+    </footer>
+
+    <!-- SUCCESS TOAST OVERLAY -->
+    <div id="success-toast" class="modal">
+        <div class="glass-panel p-8 rounded-2xl max-w-sm w-full text-center border-green-500/20">
+            <div class="w-14 h-14 bg-green-500/10 text-green-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">✓</div>
+            <h4 class="text-xl font-bold mb-2">Account Synchronized!</h4>
+            <p id="success-toast-msg" class="text-sm text-slate-400 mb-6"></p>
+            <a href="https://rrifty123.github.io/sgp-social/" target="_blank" class="block w-full py-3 bg-purple-600 rounded-xl font-bold text-white">Go to SGP App</a>
+        </div>
+    </div>
+
+    <!-- CORE FIREBASE IMPLEMENTATION -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Real production database credential configurations matched from SGP master codebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyBlUwtRiZ0dEw881_PV6JK3nFeKF2gwAMI",
+            authDomain: "sgp-social.firebaseapp.com",
+            projectId: "sgp-social",
+            storageBucket: "sgp-social.firebasestorage.app",
+            messagingSenderId: "886036235471",
+            appId: "1:886036235471:web:4bc1421cdc95da504ae3ba"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // Map and render standard SGP hashtag interests matrix
+        const signupPillContainer = document.getElementById('signup-hashtag-pills');
+        signupPillContainer.innerHTML = AVAILABLE_HASHTAGS.map(tag => {
+            return `<button class="hashtag-pill px-4 py-2 rounded-full text-xs font-semibold" onclick="window.toggleLandingHashtag(this, '${tag}')">#${tag}</button>`;
+        }).join('');
+
+        window.toggleLandingHashtag = (element, tag) => {
+            if (selectedSignupHashtags.includes(tag)) {
+                selectedSignupHashtags = selectedSignupHashtags.filter(t => t !== tag);
+                element.classList.remove('selected');
+            } else {
+                selectedSignupHashtags.push(tag);
+                element.classList.add('selected');
+            }
+        };
+
+        // Functional Account Creator Engine
+        window.submitLandingRegistration = async () => {
+            const rawUser = document.getElementById('reg-user').value.toLowerCase().trim();
+            const displayName = document.getElementById('reg-name').value.trim();
+            const password = document.getElementById('reg-pass').value;
+
+            if(!rawUser || !displayName || !password) {
+                return alert("Please fill out all registration fields.");
+            }
+
+            // Standardize handle formatting
+            let userHandle = rawUser;
+            if(userHandle.startsWith('@')) {
+                userHandle = userHandle.substring(1);
+            }
+
+            const pfpList = [
+                "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80",
+                "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
+                "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=150&q=80"
+            ];
+            const defaultAvatar = pfpList[Math.floor(Math.random() * pfpList.length)];
+
+            // Standardized User Model structure to align with core SGP schema
+            const newUserModel = {
+                user: userHandle,
+                name: displayName,
+                pass: password,
+                pfp: defaultAvatar,
+                following: [],
+                friendsList: [],
+                evtBalance: 0,
+                pointsBalance: 100, // Welcome points
+                doneQuests: [],
+                activeTitle: "",
+                earnedTitles: [],
+                privacy: "all",
+                dailyQuestsDate: "",
+                dailyQuests: [],
+                blockedAccounts: [],
+                preferredHashtags: selectedSignupHashtags
+            };
+
+            try {
+                // Save directly to the official SGP database under /users/{username}
+                await setDoc(doc(db, "users", userHandle), newUserModel);
+                
+                // Show nice custom holographic success toast
+                document.getElementById('success-toast-msg').innerText = `@${userHandle} has been registered successfully!`;
+                document.getElementById('success-toast').style.display = 'flex';
+                
+                // Reset inputs
+                document.getElementById('reg-user').value = '';
+                document.getElementById('reg-name').value = '';
+                document.getElementById('reg-pass').value = '';
+                document.querySelectorAll('.hashtag-pill').forEach(btn => btn.classList.remove('selected'));
+                selectedSignupHashtags = [];
+            } catch (error) {
+                console.error("Database registration error:", error);
+                alert("Database link failed. Please check your network connection.");
+            }
+        };
+    </script>
+
+    <!-- HELPER ARRAYS -->
+    <script>
+        const AVAILABLE_HASHTAGS = ["funny", "cooking", "memes", "dance", "cars", "viral", "historical", "education", "pov"];
+        let selectedSignupHashtags = [];
+    </script>
+
+</body>
+</html>
